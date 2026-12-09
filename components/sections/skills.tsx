@@ -5,98 +5,11 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { dotsParallax } from "@/lib/gsap/animations";
-import {
-  Globe,
-  Server,
-  Database,
-  Cloud,
-  Wrench,
-  Code2,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { SectionHeader } from "@/components/sections/_components";
 import StackIcon from "tech-stack-icons";
+import { SKILL_CATEGORIES } from "@/components/sections/skills/data";
 
 gsap.registerPlugin(ScrollTrigger);
-
-interface Skill {
-  label: string;
-  iconName?: string;
-}
-
-interface SkillCategory {
-  title: string;
-  icon: LucideIcon;
-  skills: Skill[];
-}
-
-const SKILL_CATEGORIES: SkillCategory[] = [
-  {
-    title: "Frontend",
-    icon: Globe,
-    skills: [
-      { label: "React.js", iconName: "react" },
-      { label: "Next.js", iconName: "nextjs2" },
-      { label: "Angular", iconName: "angular17" },
-      { label: "TailwindCSS", iconName: "tailwindcss" },
-      { label: "ShadcnUI", iconName: "shadcnui" },
-      { label: "JavaScript", iconName: "js" },
-      { label: "TypeScript", iconName: "typescript" },
-    ],
-  },
-  {
-    title: "Backend",
-    icon: Server,
-    skills: [
-      { label: "Laravel", iconName: "laravel" },
-      { label: "PHP", iconName: "php" },
-      { label: "Node.js", iconName: "nodejs" },
-    ],
-  },
-  {
-    title: "APIs & Communication",
-    icon: Code2,
-    skills: [
-      { label: "RESTful APIs" },
-      { label: "GraphQL", iconName: "graphql" },
-      { label: "Prisma", iconName: "prisma" },
-    ],
-  },
-  {
-    title: "Databases",
-    icon: Database,
-    skills: [
-      { label: "MySQL", iconName: "mysql" },
-      { label: "PostgreSQL", iconName: "postgresql" },
-      { label: "MongoDB", iconName: "mongodb" },
-    ],
-  },
-  {
-    title: "Cloud & DevOps",
-    icon: Cloud,
-    skills: [
-      { label: "AWS EC2", iconName: "aws" },
-      { label: "S3 Bucket", iconName: "aws" },
-      { label: "CloudFront", iconName: "aws" },
-      { label: "Route 53", iconName: "aws" },
-      { label: "Docker", iconName: "docker" },
-    ],
-  },
-  {
-    title: "Tools & Version Control",
-    icon: Wrench,
-    skills: [
-      { label: "Linux", iconName: "linux" },
-      { label: "Bash", iconName: "bash" },
-      { label: "GitHub", iconName: "github" },
-      { label: "Jira", iconName: "jira" },
-      { label: "Bitbucket", iconName: "bitbucket" },
-      { label: "CI/CD" },
-      { label: "VSCode", iconName: "vscode" },
-      { label: "Antigravity", iconName: "antigravity" },
-    ],
-  },
-];
 
 export default function Skills() {
   const containerRef = useRef<HTMLElement>(null);

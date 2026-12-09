@@ -2,14 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
-
-const NAV_LINKS = [
-  { href: "#experience", label: "Experience" },
-  { href: "#education", label: "Education" },
-  { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
-] as const;
+import { NAV_LINKS } from "@/components/layout/header/data";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);

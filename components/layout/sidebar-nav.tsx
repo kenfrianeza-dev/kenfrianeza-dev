@@ -5,15 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { setupScrollSpy } from "@/lib/gsap/animations";
 import { cn } from "@/lib/utils";
-
-const NAV_ITEMS = [
-  { id: "hero", label: "Home" },
-  { id: "experience", label: "Experience" },
-  { id: "education", label: "Education" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "contact", label: "Contact" },
-] as const;
+import { NAV_ITEMS } from "@/components/layout/sidebar-nav/data";
 
 export default function SidebarNav() {
   const [activeSection, setActiveSection] = useState<string>("hero");

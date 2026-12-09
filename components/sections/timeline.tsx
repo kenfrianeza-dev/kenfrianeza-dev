@@ -12,77 +12,7 @@ import Card, {
 } from "@/components/ui/card";
 import { Briefcase, GraduationCap } from "lucide-react";
 import { SectionHeader } from "@/components/sections/_components";
-import type { TechTag } from "@/components/ui/card";
-
-/* ─── Types ─── */
-
-interface TimelineEntry {
-  year: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  technologies: TechTag[];
-  type: "work" | "education";
-}
-
-/* ─── Resume Data ─── */
-
-const TIMELINE_DATA: TimelineEntry[] = [
-  // ── Work Experience ──
-  {
-    year: "2024",
-    title: "Software Developer",
-    subtitle: "Ascendens Asia \nJuly 2024 – Present",
-    description:
-      "Reduced System Logs module load time from 10 minutes to 3 seconds for over 30 million log entries by optimizing SQL queries and implementing efficient pagination. Optimized student search queries across a 30,000–40,000 population. Deployed feature branches to UAT and Production environments. Configured and maintained AWS EC2, S3, CloudFront, and Route 53 infrastructure. Built complex SQL queries for automated CSV reporting.",
-    technologies: [
-      { label: "Angular", iconName: "angular17" },
-      { label: "GraphQL", iconName: "graphql" },
-      { label: "MySQL", iconName: "mysql" },
-      { label: "Laravel", iconName: "laravel" },
-      { label: "Docker", iconName: "docker" },
-      { label: "AWS", iconName: "aws" },
-      { label: "Linux", iconName: "linux" }
-    ],
-    type: "work",
-  },
-  {
-    year: "2023",
-    title: "Web Developer (Part-time)",
-    subtitle: "FindX Solutions PH \nMar 2023 – Sep 2023",
-    description:
-      "Developed a responsive landing page with modern UI/UX using Next.js and TailwindCSS. Built a dynamic product catalog with category-based filtering and interactive \"Request a Quote\" functionality. Implemented SEO-friendly practices, clean URL routing, and API routes for product retrieval and quote submissions.",
-    technologies: [
-      { label: "Next.js", iconName: "nextjs2" },
-      { label: "TailwindCSS", iconName: "tailwindcss" },
-      { label: "Figma", iconName: "figma" },
-      { label: "REST APIs" }
-    ],
-    type: "work",
-  },
-
-  // ── Education ──
-  {
-    year: "2024",
-    title: "BS Computer Engineering",
-    subtitle: "Bestlink College of the Philippines \n2019 – 2024",
-    description:
-      "Completed a comprehensive engineering program covering software development, digital systems, and computer architecture. Focused on full-stack web development and database systems as core specializations.",
-    technologies: [],
-    type: "education",
-  },
-  {
-    year: "2019",
-    title: "Information Communication Technology",
-    subtitle: "New Era University (Senior High School) \n2017 – 2019",
-    description:
-      "Built foundational knowledge in programming, networking, and information systems. Developed early proficiency in web technologies and database fundamentals.",
-    technologies: [],
-    type: "education",
-  },
-];
-
-/* ─── Component ─── */
+import { TIMELINE_DATA, type TimelineEntry } from "@/components/sections/timeline/data";
 
 export default function Timeline() {
   const containerRef = useRef<HTMLElement>(null);
@@ -126,7 +56,11 @@ export default function Timeline() {
 
         <div className="space-y-12 md:space-y-16">
           {workEntries.map((entry, index) => (
-            <TimelineItem key={entry.title} entry={entry} index={index} />
+            <TimelineItem
+              key={`${entry.subtitle}-${entry.year}`}
+              entry={entry}
+              index={index}
+            />
           ))}
         </div>
 
